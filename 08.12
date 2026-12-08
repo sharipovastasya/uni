@@ -1,0 +1,86 @@
+﻿
+class Song
+{
+    public string Artist { get; set; }
+    public string Name { get; set; }
+    public string Year { get; set; }
+    public Song(string artist, string name,int year)
+    {
+        Artist = artist;
+        Name = name;
+        Year = year;
+    }
+}
+
+class AlbumG : Song
+{
+    public string Album { get; set; }
+    public string Genre { get; set; }
+    public AlbumG(string album, string genre)
+    {
+        Album = album;
+        Genre = genre;
+    }
+}
+
+class Single: Song
+{
+    public string Genre { get; set; }
+    public string NameS { get; set; }
+    public Single(string album, string genre)
+    {
+        Album = album;
+        Genre = genre;
+    }
+}
+
+class Program
+{
+    int choice = -1;
+    static void Main()
+    {
+        List<Song> songs = new List<Song>();
+        songs.Add(new Song("The Beatles", "Nowhere Man", 1965));
+        songs.Add(new AlbumG("Rubber Soul", "FolkRock"));
+        songs.Add(new Single("Now and Then", "SoftRock"));
+        while (choice != 0)
+        {
+            Console.WriteLine("1. Показать все");
+            Console.WriteLine("2. Добавить");
+            Console.WriteLine("3. Поиск");
+            Console.WriteLine("4. Фильтр");
+            Console.WriteLine("5. Сортировка");
+            Console.WriteLine("0. Выход");
+        }
+        if (int.TryParse(Console.ReadLine()),choice out)
+        {
+            switch (choice)
+            {
+                case 1:
+                    AddSong();
+                    break;
+                case 2:
+                    Show();
+                    break;
+                case 3:
+                    Search();
+                    break;
+                case 4:
+                    Filter();
+                    break;
+                case 5:
+                    Sort();
+                    break;
+                case 0:
+                    break;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Такого номера нет");
+        }
+     
+
+        
+    }
+}
